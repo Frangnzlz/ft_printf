@@ -12,7 +12,7 @@
 
 #include "ft_printf_bonus.h"
 
-int	is_charset(char format, char *charset)
+static int	is_charset(char format, char *charset)
 {
 	while (*charset)
 	{
@@ -23,7 +23,7 @@ int	is_charset(char format, char *charset)
 	return (0);
 }
 
-int	count_dots(char *flag)
+static int	count_dots(char *flag)
 {
 	int	dots;
 
@@ -43,11 +43,12 @@ int	validate_flags(char *flag)
 		return (0);
 	if (count_dots(flag) > 1)
 		return (0);
+	flag++;
 	while (is_charset(*flag, "-0# +"))
 		flag++;
 	while (*flag == '.' || ft_isdigit(*flag))
 		flag++;
 	if (is_charset(*flag, "cspdiuxX%"))
-		return (0);
+		return (1);
 	return (0);
 }

@@ -30,6 +30,8 @@ typedef struct s_flags
 	char	*content;
 }			t_flags;
 
+void		prepare_flags(t_flags *flags, char **format);
+int			validate_flags(char *flag);
 void		check_flags(t_flags *flags, char **format);
 int			ft_putnbr(unsigned long i, char *base);
 int			ft_putstr(char *s);

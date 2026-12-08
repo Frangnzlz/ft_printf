@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "ft_printf_bonus.h"
-#include "libft.h"
 
 static void	start_struct(t_flags *flags)
 {
@@ -45,7 +44,7 @@ static void	save_width(t_flags *flags, char **format)
 	free(str_width);
 }
 
-void	save_flags(t_flags *flags, char **format)
+void	save_flags(t_flags *flags, char *format)
 {
 	start_struct(flags);
 	while (**format && !flags->type)
@@ -69,4 +68,19 @@ void	save_flags(t_flags *flags, char **format)
 		if (**format)
 			(*format)++;
 	}
+}
+
+void	prepare_flags(t_flags *flags, char **format)
+{
+	char	*start;
+	char	*flag;
+
+	start = *format;
+	while (**format && !ft_isalpha(**format))
+		(*format)++;
+	flag = ft_substr(*format, 0, (*format) - start);
+	if (validate_flags(flag))
+		save_flags(flags, flag);
+	else
+		flags->content = flag;
 }
