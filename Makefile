@@ -1,7 +1,7 @@
 NAME = libftprintf.a
 
 CC = cc
-FLAGS = -Wall -Wextra -Werror
+FLAGS = -Ilibft -Wall -Wextra -Werror
 
 
 SRCS = ft_printf.c \

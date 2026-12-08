@@ -1,0 +1,40 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf_bonus.h                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/07 15:46:13 by frgonzal          #+#    #+#             */
+/*   Updated: 2026/12/08 13:27:31 by frgonzal         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef FT_PRINTF_BONUS_H
+# define FT_PRINTF_BONUS_H
+# include <libft.h>
+# include <stdarg.h>
+# include <unistd.h>
+
+typedef struct s_flags
+{
+	int		width;
+	int		precision;
+	int		have_precision;
+	int		left;
+	int		alternative;
+	int		zero;
+	int		plus;
+	int		space;
+	int		type;
+	char	*content;
+}			t_flags;
+
+void		check_flags(t_flags *flags, char **format);
+int			ft_putnbr(unsigned long i, char *base);
+int			ft_putstr(char *s);
+int			ft_putchar(char s);
+int			ft_putsigned(long i);
+int			ft_putptr(void *ptr);
+
+#endif
