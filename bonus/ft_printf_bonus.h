@@ -14,6 +14,7 @@
 # define FT_PRINTF_BONUS_H
 # include <libft.h>
 # include <stdarg.h>
+# include <stdio.h>
 # include <unistd.h>
 
 typedef struct s_flags
@@ -27,10 +28,12 @@ typedef struct s_flags
 	int		plus;
 	int		space;
 	int		type;
+	char	c;
 	char	*content;
 }			t_flags;
 
 void		prepare_flags(t_flags *flags, char **format);
+char		*ft_itoa_base(unsigned int number, const char *base);
 int			validate_flags(char *flag);
 void		check_flags(t_flags *flags, char **format);
 int			ft_putnbr(unsigned long i, char *base);

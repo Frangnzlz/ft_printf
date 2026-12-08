@@ -46,27 +46,29 @@ static void	save_width(t_flags *flags, char **format)
 
 void	save_flags(t_flags *flags, char *format)
 {
-	start_struct(flags);
-	while (**format && !flags->type)
+	while (*format && !flags->type)
 	{
-		if (**format == '-')
+		if (*format == '-')
 			flags->left = 1;
-		else if (**format == '0')
+		else if (*format == '0')
 			flags->zero = 1;
-		else if (**format == '#')
+		else if (*format == '#')
 			flags->alternative = 1;
-		else if (**format == ' ')
+		else if (*format == ' ')
 			flags->space = 1;
-		else if (**format == '+')
+		else if (*format == '+')
 			flags->plus = 1;
-		else if (**format == '.' && (*format)++)
+		else if (*format == '.')
 			flags->have_precision = 1;
-		if (ft_isdigit(**format))
-			save_width(flags, format);
-		if (ft_isalpha(**format) || **format == '%')
-			flags->type = **format;
-		if (**format)
-			(*format)++;
+		if (ft_isdigit(*format))
+		{
+			save_width(flags, &format);
+			continue ;
+		}
+		if (ft_isalpha(*format) || *format == '%')
+			flags->type = *format;
+		if (*format)
+			(format)++;
 	}
 }
 
@@ -75,12 +77,18 @@ void	prepare_flags(t_flags *flags, char **format)
 	char	*start;
 	char	*flag;
 
+	start_struct(flags);
 	start = *format;
 	while (**format && !ft_isalpha(**format))
 		(*format)++;
-	flag = ft_substr(*format, 0, (*format) - start);
+	flag = ft_substr(start, 0, 1 + (*format) - start);
+	if (!flag)
+		return ;
 	if (validate_flags(flag))
-		save_flags(flags, flag);
+	{
+		save_flags(flags, 1 + flag);
+		free(flag);
+	}
 	else
 		flags->content = flag;
 }
