@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 19:47:22 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/07 20:16:37 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:39:20 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,8 @@ void	prepare_flags(t_flags *flags, char **format)
 
 	start_struct(flags);
 	start = *format;
-	while (**format && !ft_isalpha(**format))
+	(*format)++;
+	while (**format && **format != '%' && !ft_isalpha(**format))
 		(*format)++;
 	flag = ft_substr(start, 0, 1 + (*format) - start);
 	if (!flag)
@@ -90,5 +91,12 @@ void	prepare_flags(t_flags *flags, char **format)
 		free(flag);
 	}
 	else
+	{
+		// printf("%s", flag);
 		flags->content = flag;
+		if (**format == '%')
+			(*format)--;
+		if (*(flag + ft_strlen(flag) - 1) == '%')
+			*(flag + ft_strlen(flag) - 1) = 0;
+	}
 }
