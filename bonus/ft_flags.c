@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 19:47:22 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/13 18:39:20 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:40:44 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,6 @@ void	prepare_flags(t_flags *flags, char **format)
 	}
 	else
 	{
-		// printf("%s", flag);
 		flags->content = flag;
 		if (**format == '%')
 			(*format)--;

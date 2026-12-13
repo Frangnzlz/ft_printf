@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:46:13 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/13 17:23:48 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:48:04 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ typedef struct s_flags
 }			t_flags;
 
 void		prepare_flags(t_flags *flags, char **format);
+void		adjust_width(t_flags *flags);
 char		*ft_itoa_base(unsigned int number, const char *base);
 int			validate_flags(char *flag);
 void		check_flags(t_flags *flags, char **format);

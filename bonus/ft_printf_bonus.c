@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:53:04 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/13 18:28:08 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/13 20:17:12 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,11 @@ int	process_content(t_flags *flags)
 {
 	if (flags->type == '%' || !flags->type)
 		return (ft_putstr(flags->content));
+	if (flags->have_precision && !ft_is_charset(flags->type, "pc"))
+		// adjust_precision(flags);
+		flags->precision = 0;
+	if (flags->width > (int)ft_strlen(flags->content))
+		adjust_width(flags);
 	return (ft_putstr(flags->content));
 }
 
@@ -81,8 +86,10 @@ int	ft_printf(const char *format, ...)
 int	main(void)
 {
 	// //	printf("nose, por favor");
-	ft_printf(": %i\n ", ft_printf("%u  hola mudno %s %10.24.21 %c q %10...2% %s\n", -1, "Hola Mundo", 'k', "Quesadilla"));
+	// ft_printf(": %i\n ", ft_printf("%u  hola mudno %s %10.24.21 %c q %10...2%
+	// 		%s\n", -1, "Hola Mundo", 'k', "Quesadilla"));
 	// // printf(": %i\n ", printf("%u  hola mudno %s %10.24.21 %c q
 	// %10...2% #-123.123%s\n", -1, "Hola Mundo", 'k', "Quesadilla"));
+	ft_printf("\n%010s\n\n%010i\n", "h", -1);
 	return (0);
 }
