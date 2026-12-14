@@ -16,6 +16,8 @@ char	*ft_strdup(const char *s)
 	char	*dup;
 	int		i;
 
+	if (!s)
+		return (NULL);
 	i = 0;
 	dup = ft_calloc(ft_strlen(s) + 1, sizeof(char));
 	if (!dup)

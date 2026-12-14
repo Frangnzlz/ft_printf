@@ -47,7 +47,9 @@ SRCS = ft_strmapi.c \
 		ft_lstnew.c \
 		ft_lstlast.c \
 		ft_strlcat.c \
-		ft_strncmp.c 
+		ft_strncmp.c \
+		ft_itoa_base.c\
+		ft_is_charset.c
 
 OBJS = $(SRCS:.c=.o)
 

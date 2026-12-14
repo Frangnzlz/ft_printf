@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:53:04 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/14 14:16:22 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:23:05 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ char	*char_to_string(char c)
 	*str = c;
 	return (str);
 }
+
 int	process_content(t_flags *flags)
 {
 	if (flags->type == '%' || !flags->type)
@@ -46,7 +47,7 @@ int	create_content(t_flags *flags, va_list args)
 	else if (flags->type == 's')
 		flags->content = ft_strdup(va_arg(args, char *));
 	else if (flags->type == 'p')
-		flags->content = ft_itoa_base((long)(va_arg(args, void *)),
+		flags->content = ft_itoa_base((unsigned long)(va_arg(args, void *)),
 				"0123456789abcdef");
 	else if (flags->type == 'd' || flags->type == 'i')
 		flags->content = ft_itoa(va_arg(args, int));
@@ -60,6 +61,8 @@ int	create_content(t_flags *flags, va_list args)
 				"0123456789ABCDEF");
 	else if (flags->type == '%')
 		flags->content = ft_strdup("%");
+	if (ft_is_charset(flags->type, "sp"))
+		null_pointer(flags);
 	if (!flags->content)
 		return (0);
 	return (process_content(flags));
@@ -91,7 +94,7 @@ int	ft_printf(const char *format, ...)
 	va_end(args);
 	return (leng);
 }
-
+/*
 int	main(void)
 {
 	// //	printf("nose, por favor");
@@ -99,6 +102,6 @@ int	main(void)
 	// 		%s\n", -1, "Hola Mundo", 'k', "Quesadilla"));
 	// // printf(": %i\n ", printf("%u  hola mudno %s %10.24.21 %c q
 	// %10...2% #-123.123%s\n", -1, "Hola Mundo", 'k', "Quesadilla"));
-	ft_printf("\n%0.1s\n\n%0#10X\n", "hola mundo", 15);
+	ft_printf("\n%p\n", NULL);
 	return (0);
-}
+}*/

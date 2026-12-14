@@ -54,8 +54,8 @@ int	ft_printf(const char *format, ...)
 	va_end(args);
 	return (leng);
 }
-
-int	main(void)
+/*
+printft	main(void)
 {
 	ft_printf("char: %c\n", 'A');
 	ft_printf("str: %q\n", "hola");
@@ -75,4 +75,4 @@ int	main(void)
 	if (printf("percent: %%\n") < 1)
 		return (1);
 	return (0);
-}
+}*/

@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 11:49:48 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/14 11:49:48 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:33:23 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void	precision_string(t_flags *flags, char *old, char **new)
 	i = 0;
 	while (flags->precision > i)
 	{
-		*new[i] = old[i];
+		*(*new + i) = old[i];
 		i++;
 	}
 }
@@ -56,6 +56,8 @@ void	adjust_precision(t_flags *flags)
 	if (ft_is_charset(flags->type, "id") && ft_is_charset(*flags->content,
 			"+- "))
 		flags->precision++;
+	if ((int)ft_strlen(flags->content) > flags->precision)
+		flags->precision = ft_strlen(flags->content);
 	new_content = ft_calloc(sizeof(char), 1 + flags->precision);
 	if (!new_content)
 		return ;

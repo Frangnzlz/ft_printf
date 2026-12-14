@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:46:13 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/14 13:43:00 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:55:12 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ typedef struct s_flags
 	char	*content;
 }			t_flags;
 
+void		null_pointer(t_flags *flags);
 void		prepare_flags(t_flags *flags, char **format);
 void		adjust_width(t_flags *flags);
 void		adjust_precision(t_flags *flags);
