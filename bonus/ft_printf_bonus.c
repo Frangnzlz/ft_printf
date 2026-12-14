@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:53:04 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/13 20:17:12 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:16:22 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ char	*char_to_string(char c)
 	char	*str;
 
 	str = ft_calloc(sizeof(char), 2);
+	if (!str)
+		return (NULL);
 	*str = c;
 	return (str);
 }
@@ -24,9 +26,14 @@ int	process_content(t_flags *flags)
 {
 	if (flags->type == '%' || !flags->type)
 		return (ft_putstr(flags->content));
+	if (flags->type == 'p')
+		add_hex_prefix(flags);
+	if ((flags->space || flags->plus) && ft_is_charset(flags->type, "id"))
+		add_sign(flags);
 	if (flags->have_precision && !ft_is_charset(flags->type, "pc"))
-		// adjust_precision(flags);
-		flags->precision = 0;
+		adjust_precision(flags);
+	if (flags->alternative && ft_is_charset(flags->type, "xX"))
+		add_hex_prefix(flags);
 	if (flags->width > (int)ft_strlen(flags->content))
 		adjust_width(flags);
 	return (ft_putstr(flags->content));
@@ -53,6 +60,8 @@ int	create_content(t_flags *flags, va_list args)
 				"0123456789ABCDEF");
 	else if (flags->type == '%')
 		flags->content = ft_strdup("%");
+	if (!flags->content)
+		return (0);
 	return (process_content(flags));
 }
 
@@ -90,6 +99,6 @@ int	main(void)
 	// 		%s\n", -1, "Hola Mundo", 'k', "Quesadilla"));
 	// // printf(": %i\n ", printf("%u  hola mudno %s %10.24.21 %c q
 	// %10...2% #-123.123%s\n", -1, "Hola Mundo", 'k', "Quesadilla"));
-	ft_printf("\n%010s\n\n%010i\n", "h", -1);
+	ft_printf("\n%0.1s\n\n%0#10X\n", "hola mundo", 15);
 	return (0);
 }
