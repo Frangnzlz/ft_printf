@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_process_char_bonus.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: frgonzal <frgonzal@student.42malaga.com>   +#+  +:+       +#+        */
+/*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 08:58:44 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/15 08:58:44 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:50:07 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ int	process_char(t_flags *flags)
 	char	*width;
 	int		len;
 
+	if (!flags->width)
+		flags->width = 1;
 	width = ft_calloc(sizeof(char), flags->width);
 	if (!width)
 		return (0);

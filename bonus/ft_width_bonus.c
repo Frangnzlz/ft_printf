@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_width_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: frgonzal <frgonzal@student.42malaga.com>   +#+  +:+       +#+        */
+/*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:48:24 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/13 20:10:04 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:44:21 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,15 +17,16 @@ static void	fill_width(t_flags *flags, char **new_content)
 	char	c;
 	int		i;
 
-	if (!flags->left && flags->zero && ft_is_charset(flags->type, "iduxX"))
+	if (!flags->left && !flags->have_precision && flags->zero
+		&& ft_is_charset(flags->type, "iduxX"))
 		c = '0';
 	else
 		c = ' ';
 	i = 0;
 	while (i < flags->width)
 	{
-		if (c == '0' && ft_is_charset(flags->type, "xX") && flags->alternative
-			&& i == 1)
+		if (c == '0' && ft_is_charset(flags->type, "xX")
+			&& flags->alternative && !flags->left && i == 1)
 			*(*new_content + i) = flags->type;
 		else
 			*(*new_content + i) = c;
@@ -48,10 +49,11 @@ void	adjust_width(t_flags *flags)
 	fill_width(flags, &new_content);
 	while (aux < (int)ft_strlen(flags->content))
 	{
-		if (flags->zero && ft_is_charset(flags->type, "di")
+		if (flags->zero && !flags->have_precision
+			&& ft_is_charset(flags->type, "di")
 			&& ft_is_charset(flags->content[aux], "-+ "))
 			new_content[0] = flags->content[aux];
-		else
+		else if (ft_isdigit(new_content[i + aux]) || new_content[i + aux] == ' ')
 			new_content[i + aux] = flags->content[aux];
 		aux++;
 	}

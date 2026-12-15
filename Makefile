@@ -6,6 +6,7 @@ LIBFT_A = $(LIBFT)/libft.a
 
 FLAGS = -I$(LIBFT) -Wall -Wextra -Werror
 
+BONUS_DIR = bonus/
 BONUS = ft_printf_bonus.c \
 			ft_flags_bonus.c \
 			ft_validate_flags_bonus.c \
@@ -18,7 +19,7 @@ BONUS = ft_printf_bonus.c \
 			ft_putstr_bonus.c \
 			ft_putchar_bonus.c
 
-BONUS_SRC = $(addprefix bonus/, $(BONUS))
+BONUS_SRC = $(addprefix $(BONUS_DIR), $(BONUS))
 
 SRCS = ft_printf.c \
 				ft_putnbr.c \
@@ -34,7 +35,7 @@ all: $(NAME)
 %.o: %.c
 		$(CC) $(FLAGS) -c $< -o $@
 
-bonus%.o: bonus/%.c
+bonus/%.o: bonus/%.c
 		$(CC) $(FLAGS) -c $< -o $@
 
 $(NAME): $(OBJS)

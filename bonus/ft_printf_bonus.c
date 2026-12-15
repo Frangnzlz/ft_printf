@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:53:04 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/14 17:23:05 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:41:00 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,11 @@ int	process_content(t_flags *flags)
 		return (process_char(flags));
 	if (flags->type == 'p')
 		add_hex_prefix(flags);
-	if ((flags->space || flags->plus) && ft_is_charset(flags->type, "id"))
-		add_sign(flags);
+
 	if (flags->have_precision && !ft_is_charset(flags->type, "pc"))
 		adjust_precision(flags);
+	if ((flags->space || flags->plus) && ft_is_charset(flags->type, "id"))
+		add_sign(flags);
 	if (flags->alternative && ft_is_charset(flags->type, "xX"))
 		add_hex_prefix(flags);
 	if (flags->width > (int)ft_strlen(flags->content))
