@@ -86,7 +86,8 @@ int	ft_printf(const char *format, ...)
 		{
 			prepare_flags(&flags, (char **)&format);
 			leng += create_content(&flags, args);
-			free(flags.content);
+			if (flags.content)
+				free(flags.content);
 		}
 		else
 			leng += ft_putchar(*format);
