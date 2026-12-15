@@ -40,7 +40,6 @@ void		add_hex_prefix(t_flags *flags);
 void		add_sign(t_flags *flags);
 int			validate_flags(char *flag);
 void		check_flags(t_flags *flags, char **format);
-int			ft_is_charset(char c, char *charset);
 int			ft_putstr(char *s);
 int			ft_putchar(char s);
 
