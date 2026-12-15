@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:46:13 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/15 09:08:40 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:44:23 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 # define FT_PRINTF_BONUS_H
 # include <libft.h>
 # include <stdarg.h>
-# include <stdio.h>
-# include <unistd.h>
 
 typedef struct s_flags
 {
@@ -31,6 +29,7 @@ typedef struct s_flags
 	char	*content;
 }			t_flags;
 
+int			ft_printf(const char *format, ...);
 void		null_pointer(t_flags *flags);
 void		prepare_flags(t_flags *flags, char **format);
 void		adjust_width(t_flags *flags);

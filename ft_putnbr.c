@@ -25,16 +25,6 @@ int	ft_putsigned(long i)
 	return (put + ft_putnbr((unsigned long)i, "0123456789"));
 }
 
-int	ft_strlen(char *s)
-{
-	char	*fs;
-
-	fs = s;
-	while (*fs)
-		fs++;
-	return (fs - s);
-}
-
 int	ft_putnbr(unsigned long i, char *base)
 {
 	int				leng;

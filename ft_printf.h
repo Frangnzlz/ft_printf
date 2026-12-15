@@ -12,13 +12,11 @@
 
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
+# include <libft.h>
 # include <stdarg.h>
-# include <stdio.h>
-# include <stdlib.h>
-# include <unistd.h>
 
+int	ft_printf(const char *format, ...);
 int	ft_putnbr(unsigned long i, char *base);
-int	ft_strlen(char *s);
 int	ft_putstr(char *s);
 int	ft_putchar(char s);
 int	ft_putsigned(long i);
