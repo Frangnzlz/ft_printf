@@ -31,7 +31,6 @@ int	process_content(t_flags *flags)
 		return (process_char(flags));
 	if (flags->type == 'p')
 		add_hex_prefix(flags);
-
 	if (flags->have_precision && !ft_is_charset(flags->type, "pc"))
 		adjust_precision(flags);
 	if ((flags->space || flags->plus) && ft_is_charset(flags->type, "id"))

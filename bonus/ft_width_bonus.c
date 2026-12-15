@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:48:24 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/15 21:44:21 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/15 23:15:23 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@ static void	fill_width(t_flags *flags, char **new_content)
 	i = 0;
 	while (i < flags->width)
 	{
-		if (c == '0' && ft_is_charset(flags->type, "xX")
-			&& flags->alternative && !flags->left && i == 1)
+		if (c == '0' && ft_is_charset(flags->type, "xX") && flags->alternative
+			&& !flags->left && i == 1)
 			*(*new_content + i) = flags->type;
 		else
 			*(*new_content + i) = c;
@@ -49,11 +49,11 @@ void	adjust_width(t_flags *flags)
 	fill_width(flags, &new_content);
 	while (aux < (int)ft_strlen(flags->content))
 	{
-		if (flags->zero && !flags->have_precision
-			&& ft_is_charset(flags->type, "di")
-			&& ft_is_charset(flags->content[aux], "-+ "))
+		if (flags->zero && !flags->have_precision && ft_is_charset(flags->type,
+				"di") && ft_is_charset(flags->content[aux], "-+ "))
 			new_content[0] = flags->content[aux];
-		else if (ft_isdigit(new_content[i + aux]) || new_content[i + aux] == ' ')
+		else if (ft_isdigit(new_content[i + aux])
+			|| new_content[i + aux] == ' ')
 			new_content[i + aux] = flags->content[aux];
 		aux++;
 	}

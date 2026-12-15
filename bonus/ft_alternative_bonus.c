@@ -12,7 +12,7 @@
 
 #include "ft_printf_bonus.h"
 
-static int all_zero(char *s)
+static int	all_zero(char *s)
 {
 	while (s && *s)
 	{

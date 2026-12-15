@@ -33,7 +33,7 @@ int	validate_flags(char *flag)
 	if (count_dots(flag) > 1)
 		return (0);
 	flag++;
-	while (ft_is_charset(*flag, "-0# +") )
+	while (ft_is_charset(*flag, "-0# +"))
 		flag++;
 	while (*flag == '.' || ft_isdigit(*flag))
 		flag++;
