@@ -22,7 +22,8 @@ void	null_pointer(t_flags *flags)
 		if (flags->precision <= 5 && flags->type == 's')
 			flags->precision = 0;
 	}
-	if (flags->type == 'p' && flags->content && *flags->content == '0')
+	if (flags->type == 'p' && flags->content && ft_strlen(flags->content) == 1
+		&& *flags->content == '0')
 	{
 		aux = flags->content;
 		flags->content = ft_strdup("(nil)");

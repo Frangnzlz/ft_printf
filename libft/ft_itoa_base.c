@@ -25,12 +25,12 @@ static size_t	ft_count_number(size_t num, size_t base_leng)
 	return (count);
 }
 
-char	*ft_itoa_base(unsigned int number, const char *base)
+char	*ft_itoa_base(unsigned long number, const char *base)
 {
-	long	l_num;
-	size_t	size;
-	char	*s_num;
-	int		base_leng;
+	unsigned long	l_num;
+	size_t			size;
+	char			*s_num;
+	unsigned int	base_leng;
 
 	l_num = number;
 	base_leng = ft_strlen((char *)base);

@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/15 16:53:06 by username          #+#    #+#             */
-/*   Updated: 2026/09/28 18:38:03 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/15 10:07:16 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,5 +66,6 @@ void				ft_lstclear(t_list **lst, void (*del)(void *));
 void				ft_lstiter(t_list *lst, void (*f)(void *));
 t_list				*ft_lstmap(t_list *lst, void *(*f)(void *),
 						void (*del)(void *));
-
+char				*ft_itoa_base(unsigned long number, const char *base);
+int					ft_is_charset(char c, char *charset);
 #endif

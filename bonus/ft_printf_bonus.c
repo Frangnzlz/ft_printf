@@ -27,6 +27,8 @@ int	process_content(t_flags *flags)
 {
 	if (flags->type == '%' || !flags->type)
 		return (ft_putstr(flags->content));
+	if (flags->type == 'c')
+		return (process_char(flags));
 	if (flags->type == 'p')
 		add_hex_prefix(flags);
 	if ((flags->space || flags->plus) && ft_is_charset(flags->type, "id"))

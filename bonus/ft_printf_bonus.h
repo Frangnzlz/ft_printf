@@ -6,7 +6,7 @@
 /*   By: frgonzal <frgonzal@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:46:13 by frgonzal          #+#    #+#             */
-/*   Updated: 2026/12/14 14:55:12 by frgonzal         ###   ########.fr       */
+/*   Updated: 2026/12/15 09:08:40 by frgonzal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,9 @@ void		null_pointer(t_flags *flags);
 void		prepare_flags(t_flags *flags, char **format);
 void		adjust_width(t_flags *flags);
 void		adjust_precision(t_flags *flags);
+int			process_char(t_flags *flags);
 void		add_hex_prefix(t_flags *flags);
 void		add_sign(t_flags *flags);
-char		*ft_itoa_base(unsigned int number, const char *base);
 int			validate_flags(char *flag);
 void		check_flags(t_flags *flags, char **format);
 int			ft_is_charset(char c, char *charset);

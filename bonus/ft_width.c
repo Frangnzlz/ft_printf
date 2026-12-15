@@ -48,7 +48,7 @@ void	adjust_width(t_flags *flags)
 	fill_width(flags, &new_content);
 	while (aux < (int)ft_strlen(flags->content))
 	{
-		if (ft_is_charset(flags->type, "di")
+		if (flags->zero && ft_is_charset(flags->type, "di")
 			&& ft_is_charset(flags->content[aux], "-+ "))
 			new_content[0] = flags->content[aux];
 		else

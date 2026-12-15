@@ -15,7 +15,8 @@ BONUS = ft_printf_bonus.c \
 			ft_alternative.c \
 			ft_signed.c \
 			ft_width.c \
-			ft_null_pointer.c   
+			ft_null_pointer.c  \
+			ft_process_char.c
 
 BONUS_SRC = $(addprefix bonus/, $(BONUS))
 

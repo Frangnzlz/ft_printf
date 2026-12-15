@@ -50,7 +50,7 @@ void	save_flags(t_flags *flags, char *format)
 	{
 		if (*format == '-')
 			flags->left = 1;
-		else if (*format == '0')
+		else if (*format == '0' && !flags->have_precision)
 			flags->zero = 1;
 		else if (*format == '#')
 			flags->alternative = 1;
