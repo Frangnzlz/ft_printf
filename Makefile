@@ -7,16 +7,16 @@ LIBFT_A = $(LIBFT)/libft.a
 FLAGS = -I$(LIBFT) -Wall -Wextra -Werror
 
 BONUS = ft_printf_bonus.c \
-			ft_flags.c \
-			ft_validate_flags.c \
-			ft_precision.c \
-			ft_alternative.c \
-			ft_signed.c \
-			ft_width.c \
-			ft_null_pointer.c  \
-			ft_process_char.c \
-			ft_putstr.c \
-			ft_putchar.c
+			ft_flags_bonus.c \
+			ft_validate_flags_bonus.c \
+			ft_precision_bonus.c \
+			ft_alternative_bonus.c \
+			ft_signed_bonus.c \
+			ft_width_bonus.c \
+			ft_null_pointer_bonus.c  \
+			ft_process_char_bonus.c \
+			ft_putstr_bonus.c \
+			ft_putchar_bonus.c
 
 BONUS_SRC = $(addprefix bonus/, $(BONUS))
 
